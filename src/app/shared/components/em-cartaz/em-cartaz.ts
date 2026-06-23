@@ -21,5 +21,4 @@ export class EmCartaz implements OnInit {
   ngOnInit(): void{
     this.filmes = this.filmeService.findCartaz();
   }
-
 }
