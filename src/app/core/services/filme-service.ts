@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
+import { EnvironmentInjector, inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Filme } from '../model/filme';
 
@@ -12,6 +12,12 @@ export class FilmeService {
 
   findCartaz(): Observable<Filme[]>{
     return this.http.get<Filme[]>(`${this.apiUrl}/em-cartaz`);
+  }
+
+  getById(id: number){
+    return this.http.get<Filme>(
+      `${environment.api}/ filmes/${id}`
+    );
   }
   
   //findById(id: Number): Observable<Filme>{

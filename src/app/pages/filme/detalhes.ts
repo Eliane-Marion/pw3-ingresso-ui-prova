@@ -32,6 +32,12 @@ export class DetalhesComponent implements OnInit {
       { id: 3, horario: '17:00', sala: 'Sala 1' , preco: 19.99 }
     ]);
   }
+  filme: Filme | null = null;
+  ngOnInit(){
+    const id = Number(this.route.snapshot.paramM ap.get('id'));
+
+    this.filmeService.getById(id).subscribe(filme => {this.filme = filme;});
+  }
 
 
 }

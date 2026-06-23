@@ -47,24 +47,26 @@
         <h2>Sessões Disponíveis</h2>
         <div class="table-container">
           <table class="data-table">
-            <thead>
-              <tr>
-                <th>Sala</th>
-                <th>Horário</th>
-                <th>Preço</th>
-                <th>Ações</th>
-              </tr>
-            </thead>
+
+            <table class="table" *ngIf="filme?.sessoes?.length">
+                <thead>
+                  <tr>
+                    <th>Sala</th>
+                    <th>Horário</th>
+                    <th>Preço</th>
+                    <th>Ações</th>
+                  </tr>
+              </thead>
+            </table>
             <tbody>
+
               @for (sessao of listaSessoes; track sessao.id) {
-                <tr>
+                <tr *ngFor=" let sessao of filme.sessoes">
                   <td> sessao.sala </td>
                   <td>{{ sessao.horario }}</td>
                   <td class="price">{{ sessao.preco | currency:'BRL':'symbol':'1.2-2' }}</td>
                   <td>
-                    <a mat-raised-button color="primary">
-                      <mat-icon>shopping_cart</mat-icon> Comprar
-                    </a>
+                    <button class="btn btn-primary">Comprar</button>
                   </td>
                 </tr>
               }
