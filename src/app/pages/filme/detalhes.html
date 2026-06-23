@@ -49,9 +49,21 @@
           <table class="data-table">
             <thead>
               <tr>
-                <th>Sala</th>
-                <th>Horário</th>
-                <th>Preço</th>
+                <div class="info-item">
+                  <th>Sala</th>
+                  <span>{{ item.id_sessao }}</span>
+                </div>
+
+                <div class="info-item">
+                  <th>Horário</th>
+                  <span>{{ item.horario }}</span>
+                </div>
+
+                <div class="info-item">
+                  <th>Preço</th>
+                  <span>{{ item.preco }}</span>
+                </div>
+                
                 <th>Ações</th>
               </tr>
             </thead>
