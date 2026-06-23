@@ -1,78 +1,57 @@
-<app-container>
-   @if (filme | async; as item) {
-
-  <div class="detalhes-container">
-    <h1>{{ item.nome }}</h1>
-
-    <div class="detalhes-content">
-      <div class="poster">
-        <img [src]="item.capa" alt="{{ item.nome }}" />
+<div class="filme-detalhes-container" *ngIf="filme$ | async as filme">
+  <div class="filme-header">
+    <img [src]="filme.capa" [alt]="filme.nome" class="filme-capa" />
+    
+    <div class="filme-info">
+      <h1>{{ filme.nome }}</h1>
+      <p class="sinopse">{{ filme.descricao }}</p>
+      
+      <div class="metadados">
+        <p><strong>Diretor:</strong> {{ filme.diretor }}</p>
+        <p><strong>Elenco:</strong> {{ filme.elenco }}</p>
+        <p><strong>Ano:</strong> {{ filme.ano }}</p>
+        <p><strong>Duração:</strong> {{ filme.duracao }} min</p>
+        <p><strong>Classificação:</strong> {{ filme.classificacao }}</p>
+        <p class="avaliacao">
+          <mat-icon>star</mat-icon> {{ filme.avaliacao | number }} / 10
+        </p>
       </div>
+    </div>
+  </div>
+</div>
 
-      <div class="info">
-        <div class="info-item">
-          <label>Classificação:</label>
-          <span>{{ item.classificacao }}</span>
+<div class="sessoes-container">
+  <h2>Sessões Disponíveis</h2>
+  
+  <div *ngIf="(sessoes$ | async) as sessoes; else loading">
+    <div class="lista-sessoes" *ngIf="sessoes.length > 0; else noSessoes">
+      <div class="sessao-card" *ngFor="let sessao of sessoes">
+        <div class="sessao-info">
+          <p class="sala">Sala: {{ sessao.sala }}</p>
+          <p class="data-hora">
+            <mat-icon>calendar_today</mat-icon> {{ sessao.data | date:'dd/MM/yyyy' }} 
+            <mat-icon>schedule</mat-icon> {{ sessao.horario }}
+          </p>
         </div>
-
-        <div class="info-item">
-          <label>Ano:</label>
-          <span>item.ano</span>
-        </div>
-
-        <div class="info-item">
-          <label>Diretores:</label>
-          <span>{{ item.diretor }}</span>
-        </div>
-
-        <div class="info-item">
-          <label>Elenco:</label>
-          <span>{{ item.elenco }}</span>
-        </div>
-
-        <div class="info-item">
-          <label>Descrição:</label>
-          <span>{{ item.descricao }}</span>
-        </div>
-
-        <div class="info-item">
-          <label>Avaliação:</label>
-          <span class="rating">{{ item.avaliacao | number:'1.1-1' }}</span>
+        <div class="sessao-preco">
+          <span>{{ sessao.preco | currency:'BRL' }}</span>
+          <button mat-raised-button color="primary">Selecionar</button>
         </div>
       </div>
     </div>
-
-    @if (sessoes | async; as listaSessoes) {
-      @if (listaSessoes.length > 0) {
-        <h2>Sessões Disponíveis</h2>
-        <div class="table-container">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Sala</th>
-                <th>Horário</th>
-                <th>Preço</th>
-                <th>Ações</th>
-              </tr>
-            </thead>
-            <tbody>
-              @for (sessao of listaSessoes; track sessao.id) {
-                <tr>
-                  <td> sessao.sala </td>
-                  <td>{{ sessao.horario }}</td>
-                  <td class="price">{{ sessao.preco | currency:'BRL':'symbol':'1.2-2' }}</td>
-                  <td>
-                    <a mat-raised-button color="primary">
-                      <mat-icon>shopping_cart</mat-icon> Comprar
-                    </a>
-                  </td>
-                </tr>
-              }
-            </tbody>
-          </table>
-        </div>
-      }
-    }
+    
+    <ng-template #noSessoes>
+      <p class="aviso-vazio">Não há sessões agendadas para este filme no momento.</p>
+    </ng-template>
   </div>
-}
-</app-container>
+
+  <ng-template #loading>
+    <p class="aviso-vazio">Carregando sessões...</p>
+  </ng-template>
+</div>
+
+<div class="acoes-rodape">
+  <button mat-button routerLink="/filmes">
+    <mat-icon>arrow_back</mat-icon> Voltar para Filmes
+  </button>
+</div>
